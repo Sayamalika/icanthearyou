@@ -24,6 +24,7 @@
     $ikon = [
         'dasbor'    => '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
         'barang'    => '<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>',
+        'stok'      => '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/>',
         'vendor'    => '<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/>',
         'margin'    => '<path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
         'pengadaan' => '<path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/>',
@@ -59,6 +60,7 @@
     <nav class="nav">
         <a href="/" class="{{ $aktif('/') }}">{!! $svg('dasbor') !!} Dashboard</a>
         <a href="/barang" class="{{ $aktif('barang*') }}">{!! $svg('barang') !!} Barang</a>
+        <a href="/kartu-stok" class="{{ $aktif('kartu-stok*') }}">{!! $svg('stok') !!} Kartu Stok</a>
         <a href="/satuan" class="{{ $aktif('satuan*') }}">{!! $svg('barang') !!} Satuan</a>
         @if ($isAdministrator || $isWarehouse)
             <a href="/vendor" class="{{ $aktif('vendor*') }}">{!! $svg('vendor') !!} Vendor</a>

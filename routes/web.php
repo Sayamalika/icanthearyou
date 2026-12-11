@@ -2,15 +2,16 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\KartuStokController;
 use App\Http\Controllers\MarginPenjualanController;
 use App\Http\Controllers\PenerimaanController;
 use App\Http\Controllers\PengadaanController;
 use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\ReturController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SatuanController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VendorController;
-use App\Http\Controllers\ReturController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [AuthController::class, 'index'])->name('login');
@@ -27,6 +28,8 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/barang/{id}', [BarangController::class, 'show'])
             ->whereNumber('id')
             ->name('barang.show');
+        Route::get('/kartu-stok', [KartuStokController::class, 'index'])
+            ->name('kartu-stok.index');
         Route::get('/satuan', [SatuanController::class, 'index'])->name('satuan.index');
         Route::get('/satuan/{id}', [SatuanController::class, 'show'])
             ->whereNumber('id')

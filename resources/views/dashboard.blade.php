@@ -14,6 +14,12 @@
             <div class="menu-title">Barang</div>
             <div class="menu-desc">Instrumen, stok, dan harga jual</div>
         </a>
+        <a href="/kartu-stok" class="menu-card alt">
+            <div class="menu-icon"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></div>
+            <div class="menu-label">Inventaris</div>
+            <div class="menu-title">Kartu Stok</div>
+            <div class="menu-desc">Seluruh pergerakan masuk dan keluar stok</div>
+        </a>
         @if (in_array(auth()->user()->idrole, [1, 3], true))
             <a href="/vendor" class="menu-card alt2">
                 <div class="menu-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></div>
