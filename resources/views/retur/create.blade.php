@@ -173,7 +173,7 @@
                                                     value="{{ $b->nomor_detail_penerimaan }}"
                                                     data-jumlah-terima="{{ $b->jumlah_terima }}"
                                                     @selected((string) ($item['iddetail_penerimaan'] ?? '') === (string) $b->nomor_detail_penerimaan)
-                                                >
+                                                    data-stok="{{ $b->stok_terkini }}">
                                                     {{ $b->nama_barang }}
                                                     — Diterima {{ $b->jumlah_terima }}
                                                 </option>
@@ -263,7 +263,7 @@
                                 <option
                                     value="{{ $b->nomor_detail_penerimaan }}"
                                     data-jumlah-terima="{{ $b->jumlah_terima }}"
-                                >
+                                    data-stok="{{ $b->stok_terkini }}">
                                     {{ $b->nama_barang }}
                                     — Diterima {{ $b->jumlah_terima }}
                                 </option>
@@ -315,11 +315,14 @@
             const stockInfo = row.querySelector('.stock-info');
 
             const option = select.options[select.selectedIndex];
-            const jumlahTerima = option.dataset.jumlahTerima;
+            const jumlahTerima = Number(option.dataset.jumlahTerima);
+            const stock = Number(option.dataset.stok);
 
-            if (jumlahTerima !== undefined && jumlahTerima !== '') {
-                quantity.max = jumlahTerima;
-                stockInfo.textContent = `Jumlah diterima: ${jumlahTerima}`;
+            const maksimalRetur = Math.min(jumlahTerima, stock);
+
+            if (option.value !== '' && !isNaN(jumlahTerima) && !isNaN(stock)) {
+                quantity.max = maksimalRetur;
+                stockInfo.textContent = `Maksimal retur: ${maksimalRetur}`;
             } else {
                 quantity.removeAttribute('max');
                 stockInfo.textContent = '';
